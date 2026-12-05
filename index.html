@@ -759,8 +759,13 @@ document.getElementById('searchForm').addEventListener('submit', e => {
 
 const timezone = document.getElementById('timezone');
 const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const SAVED_TIMEZONE_KEY = 'axayacatl-selected-timezone';
 
-if ([...timezone.options].some(o => o.value === browserZone)) {
+const savedTimezone = localStorage.getItem(SAVED_TIMEZONE_KEY);
+
+if (savedTimezone && [...timezone.options].some(o => o.value === savedTimezone)) {
+    timezone.value = savedTimezone;
+} else if ([...timezone.options].some(o => o.value === browserZone)) {
     timezone.value = browserZone;
 }
 
@@ -797,7 +802,11 @@ function updateClock() {
     document.getElementById('zoneName').textContent = zone;
 }
 
-timezone.addEventListener('change', updateClock);
+timezone.addEventListener('change', () => {
+    localStorage.setItem(SAVED_TIMEZONE_KEY, timezone.value);
+    updateClock();
+});
+
 updateClock();
 setInterval(updateClock, 250);
 
@@ -1111,3 +1120,4 @@ document.addEventListener('keydown', e => {
 
 </body>
 </html>
+
