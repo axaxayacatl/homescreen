@@ -2,7 +2,7 @@
 
 **A personal desktop companion by Axayacatl.**
 
-The Inner Circle is a browser-based personal homepage designed as a customizable digital environment. It brings together quick search, local time, personal links, and direct access to Axayacatl's digital spaces in one compact interface.
+The Inner Circle has a browser-based personal homepage designed as a customizable digital environment. It brings together quick search, local time, personal links, and direct access to Axayacatl's digital spaces in one compact interface.
 
 ## FEATURES
 
